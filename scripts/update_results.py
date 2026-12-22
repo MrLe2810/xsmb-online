@@ -23,7 +23,7 @@ def validate(day):
         return None
     prizes = {}
     for key, count in EXPECTED.items():
-        values = day["data"].get(key)
+        values = day["data"].get(key, []) if key in day["data"] else day["data"].get({"db":"db","g1":"g1","g2":"g2","g3":"g3","g4":"g4","g5":"g5","g6":"g6","g7":"g7"}[key], [])
         if not isinstance(values, list) or len(values) != count:
             return None
         values = [str(item).strip() for item in values]
